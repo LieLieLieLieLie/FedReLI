@@ -1,0 +1,46 @@
+FedSTENCIL Reviewer Reproduction License 1.0
+
+Copyright (c) 2026 the FedSTENCIL authors. All rights reserved.
+
+1. Purpose and authorized users
+The authors grant editors, reviewers, and artifact evaluators formally assigned
+to assess the manuscript "Reliability-Aware Latent Interventions for Federated
+Visual Domain Generalization" a limited, non-exclusive, non-transferable,
+royalty-free permission to download, execute, and make local modifications to
+the authors' code solely to reproduce, verify, and evaluate that manuscript
+as part of its editorial or peer-review process.
+
+2. Permitted evaluation activities
+Authorized users may install dependencies, prepare independently obtained
+datasets, run experiments and ablations, inspect implementation details, and
+share evaluation findings and necessary excerpts confidentially with the
+assigned editorial team. They may retain a private archival copy for the
+review process and reproducibility record. Copyright and license notices
+must remain with authorized copies and local modifications.
+
+3. Uses requiring separate permission
+No permission is granted for commercial use, production deployment, unrelated
+research, public redistribution of the authors' code or modified versions,
+or incorporation into other software. Any use beyond the evaluation purpose
+in Section 1 requires prior written permission from the authors. Contact:
+zhouyuanq@tongji.edu.cn.
+
+4. GitHub platform permissions
+For a public GitHub repository, rights to view and fork the repository that
+arise under GitHub's applicable Terms of Service are unaffected. Such
+platform permissions do not expand this license's permission to execute,
+modify, or otherwise reuse the authors' code for unrelated purposes.
+
+5. Third-party materials
+This license applies only to code for which the FedSTENCIL authors hold the
+relevant rights. Third-party software, datasets, pretrained weights, and any
+separately identified materials remain subject to their own licenses and
+terms. This repository does not distribute datasets or experimental outputs.
+
+6. Disclaimer
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, AND NON-INFRINGEMENT. TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE
+AUTHORS SHALL NOT BE LIABLE FOR CLAIMS OR DAMAGES ARISING FROM ITS USE.
+
+This is a restricted evaluation license, not an open-source license.

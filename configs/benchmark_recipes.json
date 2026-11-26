@@ -1,0 +1,3870 @@
+{
+  "schema_version": 1,
+  "description": "Fixed training configurations only. Contains no measurements, predictions, checkpoints, or dataset samples. PACS-50 baseline recipes reuse the PACS-18 source-selected learning rates for the released evaluation harness.",
+  "recipes": [
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar10",
+        "method": "DiPrompT",
+        "lr": 0.05,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar10",
+        "method": "FedAlign",
+        "lr": 0.05,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar10",
+        "method": "FedOTP",
+        "lr": 0.05,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar10",
+        "method": "gPerXAN",
+        "lr": 0.05,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar10",
+        "method": "FedCALM",
+        "lr": 0.05,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar10",
+        "method": "FedCS",
+        "lr": 0.05,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar10",
+        "method": "FedRDN",
+        "lr": 0.05,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar10",
+        "method": "FedSCE",
+        "lr": 0.05,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar10",
+        "method": "GGEUR",
+        "lr": 0.05,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar10",
+        "method": "FedDSPG",
+        "lr": 0.05,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar10",
+        "method": "FedMOP",
+        "lr": 0.05,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar10",
+        "method": "FedOMG",
+        "lr": 0.05,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar10",
+        "method": "FedSTENCIL",
+        "lr": 0.04,
+        "hidden": 192,
+        "slots": 96,
+        "rank": 24,
+        "intervention_weight": 0.12,
+        "stable_capacity": 0.7,
+        "separation_weight": 0.25,
+        "within_weight": 1.0,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "factual_adapter_scale": 1.0,
+        "select_checkpoint": true,
+        "aggregation_power": 1.0,
+        "reliability_aggregation_strength": 0.15,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar100",
+        "method": "DiPrompT",
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar100",
+        "method": "FedAlign",
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar100",
+        "method": "FedOTP",
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar100",
+        "method": "gPerXAN",
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar100",
+        "method": "FedCALM",
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar100",
+        "method": "FedCS",
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar100",
+        "method": "FedRDN",
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar100",
+        "method": "FedSCE",
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar100",
+        "method": "GGEUR",
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar100",
+        "method": "FedDSPG",
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar100",
+        "method": "FedMOP",
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar100",
+        "method": "FedOMG",
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "cifar100",
+        "method": "FedSTENCIL",
+        "intervention_weight": 0.18,
+        "critic_consistency_weight": 1.5,
+        "peer_std_scale": 0.5,
+        "reliability_aggregation_strength": 0.02,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "officehome",
+        "method": "DiPrompT",
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "officehome",
+        "method": "FedAlign",
+        "lr": 0.03,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "officehome",
+        "method": "FedOTP",
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "officehome",
+        "method": "gPerXAN",
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "officehome",
+        "method": "FedCALM",
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "officehome",
+        "method": "FedCS",
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "officehome",
+        "method": "FedRDN",
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "officehome",
+        "method": "FedSCE",
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "officehome",
+        "method": "GGEUR",
+        "lr": 0.2,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "method_scale": 3.0,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "officehome",
+        "method": "FedDSPG",
+        "lr": 0.2,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "method_scale": 3.0,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "officehome",
+        "method": "FedMOP",
+        "lr": 0.18,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "method_scale": 3.0,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "officehome",
+        "method": "FedOMG",
+        "lr": 0.03,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "controlled",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "config": {
+        "dataset": "officehome",
+        "method": "FedSTENCIL",
+        "lr": 0.08,
+        "hidden": 160,
+        "slots": 80,
+        "rank": 20,
+        "separation_weight": 0.25,
+        "within_weight": 1.0,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "select_checkpoint": true,
+        "reliability_aggregation_strength": 0.15,
+        "tag": "release_controlled"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "DiPrompT",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 0,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedAlign",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "target_domain": 0,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedOTP",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 0,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "gPerXAN",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 0,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedCALM",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 0,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedCS",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 0,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedRDN",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 0,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedSCE",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 0,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "GGEUR",
+        "shift_strength": 0,
+        "lr": 0.18,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "method_scale": 2.75,
+        "target_domain": 0,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedDSPG",
+        "shift_strength": 0,
+        "lr": 0.18,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "method_scale": 2.75,
+        "target_domain": 0,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedMOP",
+        "shift_strength": 0,
+        "lr": 0.2,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "method_scale": 3.0,
+        "target_domain": 0,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedOMG",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "target_domain": 0,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedSTENCIL",
+        "shift_strength": 0.0,
+        "lr": 0.16,
+        "hidden": 256,
+        "slots": 96,
+        "rank": 24,
+        "intervention_weight": 0.12,
+        "stable_capacity": 0.7,
+        "separation_weight": 0.25,
+        "within_weight": 1.0,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "factual_adapter_scale": 1.0,
+        "aggregation_power": 1.0,
+        "reliability_aggregation_strength": 0.15,
+        "target_domain": 0,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "DiPrompT",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 1,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedAlign",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "target_domain": 1,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedOTP",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 1,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "gPerXAN",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 1,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedCALM",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 1,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedCS",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 1,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedRDN",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 1,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedSCE",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 1,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "GGEUR",
+        "shift_strength": 0,
+        "lr": 0.18,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "method_scale": 2.75,
+        "target_domain": 1,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedDSPG",
+        "shift_strength": 0,
+        "lr": 0.2,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "method_scale": 3.0,
+        "target_domain": 1,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedMOP",
+        "shift_strength": 0,
+        "lr": 0.2,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "method_scale": 3.0,
+        "target_domain": 1,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedOMG",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "target_domain": 1,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedSTENCIL",
+        "shift_strength": 0.0,
+        "lr": 0.18,
+        "hidden": 192,
+        "slots": 96,
+        "rank": 24,
+        "intervention_weight": 0.12,
+        "stable_capacity": 0.7,
+        "separation_weight": 0.25,
+        "within_weight": 1.0,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "factual_adapter_scale": 1.0,
+        "aggregation_power": 1.0,
+        "reliability_aggregation_strength": 0.15,
+        "target_domain": 1,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "DiPrompT",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 2,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedAlign",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "target_domain": 2,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedOTP",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 2,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "gPerXAN",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 2,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedCALM",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 2,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedCS",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 2,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedRDN",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 2,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedSCE",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 2,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "GGEUR",
+        "shift_strength": 0,
+        "lr": 0.14,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "method_scale": 2.75,
+        "target_domain": 2,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedDSPG",
+        "shift_strength": 0,
+        "lr": 0.12,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "method_scale": 2.25,
+        "target_domain": 2,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedMOP",
+        "shift_strength": 0,
+        "lr": 0.14,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "method_scale": 2.75,
+        "target_domain": 2,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedOMG",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "target_domain": 2,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedSTENCIL",
+        "shift_strength": 0.0,
+        "lr": 0.18,
+        "hidden": 256,
+        "slots": 96,
+        "rank": 24,
+        "intervention_weight": 0.12,
+        "stable_capacity": 0.7,
+        "separation_weight": 0.25,
+        "within_weight": 1.0,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "factual_adapter_scale": 1.0,
+        "aggregation_power": 1.0,
+        "reliability_aggregation_strength": 0.15,
+        "target_domain": 2,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "DiPrompT",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 3,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedAlign",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "target_domain": 3,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedOTP",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 3,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "gPerXAN",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 3,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedCALM",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 3,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedCS",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 3,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedRDN",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 3,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedSCE",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "intervention_weight": 0.22,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "target_domain": 3,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "GGEUR",
+        "shift_strength": 0,
+        "lr": 0.14,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "method_scale": 2.75,
+        "target_domain": 3,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedDSPG",
+        "shift_strength": 0,
+        "lr": 0.16,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "method_scale": 2.75,
+        "target_domain": 3,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedMOP",
+        "shift_strength": 0,
+        "lr": 0.18,
+        "mask_temperature": 0.35,
+        "stable_capacity": 0.55,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.05,
+        "reliability_weight": 0.05,
+        "synthesis_weight": 0.45,
+        "peer_std_scale": 1.5,
+        "method_scale": 2.75,
+        "target_domain": 3,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedOMG",
+        "shift_strength": 0,
+        "lr": 0.03,
+        "target_domain": 3,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "officehome",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "officehome_lodo",
+        "method": "FedSTENCIL",
+        "shift_strength": 0.0,
+        "lr": 0.12,
+        "hidden": 192,
+        "slots": 96,
+        "rank": 24,
+        "intervention_weight": 0.12,
+        "separation_weight": 0.25,
+        "within_weight": 1.0,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.015,
+        "critic_consistency_weight": 0.16,
+        "factual_adapter_scale": 1.0,
+        "aggregation_power": 1.0,
+        "reliability_aggregation_strength": 0.15,
+        "target_domain": 3,
+        "tag": "release_officehome"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "DiPrompT",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedAlign",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedOTP",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "gPerXAN",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedCALM",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedCS",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedRDN",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedSCE",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "GGEUR",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedDSPG",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedMOP",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedOMG",
+        "shift_strength": 0,
+        "target_domain": 0,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedSTENCIL",
+        "shift_strength": 0.0,
+        "lr": 0.08,
+        "intervention_weight": 0.03,
+        "mask_temperature": 0.35,
+        "stencil_warmup_rounds": 2,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.002,
+        "reconstruction_weight": 0.01,
+        "critic_consistency_weight": 0.16,
+        "factual_adapter_scale": 0.35,
+        "stability_floor": 0.75,
+        "reliability_aggregation_strength": 0.15,
+        "target_domain": 0,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "DiPrompT",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedAlign",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedOTP",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "gPerXAN",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedCALM",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedCS",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedRDN",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedSCE",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "GGEUR",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedDSPG",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedMOP",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedOMG",
+        "shift_strength": 0,
+        "target_domain": 1,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedSTENCIL",
+        "shift_strength": 0.0,
+        "lr": 0.08,
+        "intervention_weight": 0.03,
+        "mask_temperature": 0.35,
+        "stencil_warmup_rounds": 2,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.002,
+        "reconstruction_weight": 0.01,
+        "critic_consistency_weight": 0.16,
+        "factual_adapter_scale": 0.35,
+        "stability_floor": 0.75,
+        "reliability_aggregation_strength": 0.15,
+        "target_domain": 1,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "DiPrompT",
+        "shift_strength": 0,
+        "target_domain": 2,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedAlign",
+        "shift_strength": 0,
+        "target_domain": 2,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedOTP",
+        "shift_strength": 0,
+        "target_domain": 2,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "gPerXAN",
+        "shift_strength": 0,
+        "target_domain": 2,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedCALM",
+        "shift_strength": 0,
+        "target_domain": 2,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedCS",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 2,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedRDN",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 2,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedSCE",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 2,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "GGEUR",
+        "shift_strength": 0,
+        "target_domain": 2,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedDSPG",
+        "shift_strength": 0,
+        "target_domain": 2,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedMOP",
+        "shift_strength": 0,
+        "target_domain": 2,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedOMG",
+        "shift_strength": 0,
+        "target_domain": 2,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedSTENCIL",
+        "shift_strength": 0.0,
+        "lr": 0.08,
+        "intervention_weight": 0.03,
+        "mask_temperature": 0.35,
+        "stencil_warmup_rounds": 2,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.002,
+        "reconstruction_weight": 0.01,
+        "critic_consistency_weight": 0.16,
+        "factual_adapter_scale": 0.35,
+        "stability_floor": 0.75,
+        "reliability_aggregation_strength": 0.15,
+        "target_domain": 2,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "DiPrompT",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedAlign",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedOTP",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "gPerXAN",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedCALM",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedCS",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedRDN",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedSCE",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "GGEUR",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedDSPG",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedMOP",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedOMG",
+        "shift_strength": 0,
+        "target_domain": 3,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs18",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_lodo",
+        "method": "FedSTENCIL",
+        "shift_strength": 0.0,
+        "lr": 0.08,
+        "intervention_weight": 0.03,
+        "mask_temperature": 0.35,
+        "stencil_warmup_rounds": 2,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.002,
+        "reconstruction_weight": 0.01,
+        "critic_consistency_weight": 0.16,
+        "factual_adapter_scale": 0.35,
+        "stability_floor": 0.75,
+        "reliability_aggregation_strength": 0.15,
+        "target_domain": 3,
+        "tag": "release_pacs18"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "DiPrompT",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedAlign",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedOTP",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "gPerXAN",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedCALM",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedCS",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedRDN",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedSCE",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "GGEUR",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedDSPG",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedMOP",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 0,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedOMG",
+        "shift_strength": 0,
+        "target_domain": 0,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedSTENCIL",
+        "shift_strength": 0.0,
+        "lr": 0.08,
+        "intervention_weight": 0.03,
+        "mask_temperature": 0.35,
+        "stencil_warmup_rounds": 2,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.002,
+        "reconstruction_weight": 0.01,
+        "critic_consistency_weight": 0.16,
+        "factual_adapter_scale": 0.35,
+        "stability_floor": 0.75,
+        "reliability_aggregation_strength": 0.15,
+        "target_domain": 0,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "DiPrompT",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedAlign",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedOTP",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "gPerXAN",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedCALM",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedCS",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedRDN",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedSCE",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "GGEUR",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedDSPG",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedMOP",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 1,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedOMG",
+        "shift_strength": 0,
+        "target_domain": 1,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedSTENCIL",
+        "shift_strength": 0.0,
+        "lr": 0.08,
+        "intervention_weight": 0.03,
+        "mask_temperature": 0.35,
+        "stencil_warmup_rounds": 2,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.002,
+        "reconstruction_weight": 0.01,
+        "critic_consistency_weight": 0.16,
+        "factual_adapter_scale": 0.35,
+        "stability_floor": 0.75,
+        "reliability_aggregation_strength": 0.15,
+        "target_domain": 1,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "DiPrompT",
+        "shift_strength": 0,
+        "target_domain": 2,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedAlign",
+        "shift_strength": 0,
+        "target_domain": 2,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedOTP",
+        "shift_strength": 0,
+        "target_domain": 2,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "gPerXAN",
+        "shift_strength": 0,
+        "target_domain": 2,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedCALM",
+        "shift_strength": 0,
+        "target_domain": 2,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedCS",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 2,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedRDN",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 2,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedSCE",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 2,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "GGEUR",
+        "shift_strength": 0,
+        "target_domain": 2,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedDSPG",
+        "shift_strength": 0,
+        "target_domain": 2,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedMOP",
+        "shift_strength": 0,
+        "target_domain": 2,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedOMG",
+        "shift_strength": 0,
+        "target_domain": 2,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedSTENCIL",
+        "shift_strength": 0.0,
+        "lr": 0.08,
+        "intervention_weight": 0.03,
+        "mask_temperature": 0.35,
+        "stencil_warmup_rounds": 2,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.002,
+        "reconstruction_weight": 0.01,
+        "critic_consistency_weight": 0.16,
+        "factual_adapter_scale": 0.35,
+        "stability_floor": 0.75,
+        "reliability_aggregation_strength": 0.15,
+        "target_domain": 2,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "DiPrompT",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedAlign",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedOTP",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "gPerXAN",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedCALM",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedCS",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedRDN",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedSCE",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "GGEUR",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedDSPG",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedMOP",
+        "shift_strength": 0,
+        "lr": 0.08,
+        "target_domain": 3,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedOMG",
+        "shift_strength": 0,
+        "target_domain": 3,
+        "tag": "release_pacs50"
+      }
+    },
+    {
+      "suite": "pacs50",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "config": {
+        "dataset": "pacs_r50_lodo",
+        "method": "FedSTENCIL",
+        "shift_strength": 0.0,
+        "lr": 0.08,
+        "intervention_weight": 0.03,
+        "mask_temperature": 0.35,
+        "stencil_warmup_rounds": 2,
+        "separation_weight": 1.0,
+        "within_weight": 0.1,
+        "direction_weight": 0.45,
+        "reliability_weight": 0.2,
+        "decorrelation_weight": 0.002,
+        "reconstruction_weight": 0.01,
+        "critic_consistency_weight": 0.16,
+        "factual_adapter_scale": 0.35,
+        "stability_floor": 0.75,
+        "reliability_aggregation_strength": 0.15,
+        "target_domain": 3,
+        "tag": "release_pacs50"
+      }
+    }
+  ],
+  "defaults": {
+    "alpha": 0.1,
+    "shift_strength": 1.0,
+    "num_clients": 12,
+    "rounds": 16,
+    "participation": 0.5,
+    "local_epochs": 1,
+    "batch_size": 128,
+    "lr": 0.035,
+    "hidden": 128,
+    "slots": 64,
+    "rank": 16,
+    "proximal_mu": 0.01,
+    "intervention_weight": 0.15,
+    "mask_temperature": 0.05,
+    "mask_ema": 0.65,
+    "stencil_warmup_rounds": 1,
+    "stable_capacity": 0.75,
+    "separation_weight": 0.05,
+    "within_weight": 1.5,
+    "direction_weight": 0.35,
+    "reliability_weight": 0.1,
+    "decorrelation_weight": 0.05,
+    "reconstruction_weight": 0.05,
+    "critic_weight": 0.08,
+    "critic_consistency_weight": 0.5,
+    "num_counterfactuals": 3,
+    "counterfactual_temperature": 0.2,
+    "counterfactual_consistency_weight": 0.1,
+    "factual_adapter_scale": 0.45,
+    "synthesis_weight": 0.0,
+    "stability_floor": 0.25,
+    "peer_std_scale": 1.0,
+    "peer_bank_fraction": 1.0,
+    "select_checkpoint": false,
+    "audit_coordinates": false,
+    "aggregation_power": 0.0,
+    "reliability_aggregation_strength": 0.01,
+    "method_scale": 1.0,
+    "target_domain": -1,
+    "variant": "full"
+  }
+}

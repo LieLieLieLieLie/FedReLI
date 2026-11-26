@@ -1,0 +1,37 @@
+# Datasets, cached representations, downloaded weights and generated artifacts
+/data/
+/datasets/
+/downloads/
+/results/
+/checkpoints/
+/artifacts/
+*.npz
+*.npy
+*.pt
+*.pth
+*.pkl
+*.pickle
+*.parquet
+*.h5
+*.hdf5
+*.csv
+*.pdf
+*.log
+*.zip
+*.tar
+*.tar.gz
+
+# Local environments, credentials and editor caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+*.pem
+*.key
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
