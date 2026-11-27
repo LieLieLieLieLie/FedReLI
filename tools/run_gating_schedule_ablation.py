@@ -9,7 +9,7 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from fedstencil import ExperimentConfig, run_experiment
+from fedreli import ExperimentConfig, run_experiment
 
 DATA = ROOT / "data"
 RESULTS = ROOT / "results"
@@ -40,7 +40,7 @@ def main():
         accs, wcs, drifts = [], [], []
         for s in range(5):
             cfg = ExperimentConfig(
-                dataset="cifar100", method="FedSTENCIL", seed=s,
+                dataset="cifar100", method="FedReLI", seed=s,
                 lr=0.035, hidden=128, slots=64, rank=16,
                 intervention_weight=0.18, peer_std_scale=0.50,
                 critic_consistency_weight=1.50,

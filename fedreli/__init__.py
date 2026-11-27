@@ -1,4 +1,4 @@
-"""FedSTENCIL research implementation."""
+"""FedReLI research implementation."""
 
 from .trainer import ExperimentConfig, METHODS, run_experiment
 

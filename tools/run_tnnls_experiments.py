@@ -1,6 +1,6 @@
-"""Unified FedSTENCIL TNNLS experiment runner.
+"""Unified FedReLI TNNLS experiment runner.
 
-Reproduces all FedSTENCIL benchmark tables under a single Stiefel-orthogonal,
+Reproduces all FedReLI benchmark tables under a single Stiefel-orthogonal,
 energy-preserving, warmup-stabilized implementation and saves aggregated metrics
 to results/tables/tnnls_results.json:
   - Table V   (officehome_lodo.tex):      Office-Home natural LODO (4 domains x 3 seeds)
@@ -25,10 +25,10 @@ from scipy import stats
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from fedstencil import ExperimentConfig, run_experiment
-from fedstencil.data import load_federated_data
-from fedstencil.metrics import classification_metrics
-from fedstencil.model import StencilAdapter
+from fedreli import ExperimentConfig, run_experiment
+from fedreli.data import load_federated_data
+from fedreli.metrics import classification_metrics
+from fedreli.model import StencilAdapter
 
 DATA = ROOT / "data"
 RESULTS = ROOT / "results"
@@ -51,7 +51,7 @@ def load_or_run(cfg: ExperimentConfig) -> dict:
 
 
 def _cfg(dataset: str, seed: int, **kw) -> ExperimentConfig:
-    d = dict(dataset=dataset, method="FedSTENCIL", seed=seed, data_root=str(DATA), output_dir=str(RESULTS))
+    d = dict(dataset=dataset, method="FedReLI", seed=seed, data_root=str(DATA), output_dir=str(RESULTS))
     d.update(kw)
     return ExperimentConfig(**d)
 
@@ -182,7 +182,7 @@ def main():
     for s in range(5):
         ds_cal = []
         for ds in ["cifar10", "cifar100", "officehome"]:
-            ckpt = MODELS / f"tnnls_ctrl_{ds}_FedSTENCIL_s{s}_a0.1_q1_p0.5.pt"
+            ckpt = MODELS / f"tnnls_ctrl_{ds}_FedReLI_s{s}_a0.1_q1_p0.5.pt"
             blob = torch.load(ckpt, map_location=device)
             cfg_d = blob["config"]
             fed = load_federated_data(DATA, ds, 12, 0.1, 1.0, s, -1)
@@ -195,7 +195,7 @@ def main():
         seed_cal.append({k: float(np.mean([r[k] for r in ds_cal])) for k in ["raw_ece", "cal_ece", "raw_nll", "cal_nll"]})
         seed_f1.append(float(np.mean([100.0 * ctrl[ds][s]["stress_macro_f1"] for ds in ["cifar10", "cifar100", "officehome"]])))
         seed_cstd.append(float(np.mean([100.0 * ctrl[ds][s]["client_std"] for ds in ["cifar10", "cifar100", "officehome"]])))
-    summary["fedstencil_add_metrics"] = {
+    summary["fedreli_add_metrics"] = {
         "macro_f1": (float(np.mean(seed_f1)), float(np.std(seed_f1, ddof=1))),
         "client_std": (float(np.mean(seed_cstd)), float(np.std(seed_cstd, ddof=1))),
         **{k: (float(np.mean([r[k] for r in seed_cal])), float(np.std([r[k] for r in seed_cal], ddof=1)))
@@ -204,7 +204,7 @@ def main():
 
     # 3. CIFAR-100 15-Variant Ablation
     c100_variants = [
-        ("full", "Full FedSTENCIL", {}),
+        ("full", "Full FedReLI", {}),
         ("dict_only", r"Dictionary-only ($\lambda_h=0$)", {"synthesis_weight": 1.0}),
         ("bypass_only", r"Orthogonal bypass only ($h_\perp$)", {"variant": "bypass_only"}),
         ("random_fixed_stencil", "Random fixed stencil", {"variant": "random_fixed_stencil"}),

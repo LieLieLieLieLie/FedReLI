@@ -143,7 +143,7 @@ class StencilAdapter(nn.Module):
         return {k: v for k, v in self.state_dict().items() if not k.startswith(self.private_prefixes)}
 
     def communication_parameters(self, method: str) -> int:
-        if method in {"DiPrompT", "FedOTP", "gPerXAN", "FedDSPG", "FedSTENCIL"}:
+        if method in {"DiPrompT", "FedOTP", "gPerXAN", "FedDSPG", "FedReLI"}:
             return sum(v.numel() for k, v in self.state_dict().items()
                        if not k.startswith(self.private_prefixes) and k != "stability")
         return sum(p.numel() for p in self.parameters())

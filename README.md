@@ -1,8 +1,8 @@
-# FedSTENCIL
+# FedReLI
 
 Code accompanying **Reliability-Aware Latent Interventions for Federated Visual Domain Generalization**, by Zilong Yin, Yuanqiang Zhou, and Hong Chen.
 
-FedSTENCIL combines a Stiefel-orthogonal analysis–synthesis adapter, a cross-client reliability stencil, supported same-class peer interventions, and an optional gradient-quarantined local residual critic. Experiments operate on frozen ImageNet-pretrained visual representations.
+FedReLI combines a Stiefel-orthogonal analysis–synthesis adapter, a cross-client reliability stencil, supported same-class peer interventions, and an optional gradient-quarantined local residual critic. Experiments operate on frozen ImageNet-pretrained visual representations.
 
 **Use restriction:** this release is provided for editors, assigned reviewers, and artifact evaluators to reproduce and assess the accompanying manuscript. See [LICENSE](LICENSE). Other research, redistribution, commercial use, and deployment require prior written permission. This is a source-available evaluation release, not an open-source release. Public visibility does not restrict who can view the code; GitHub's platform-level viewing and forking rights remain applicable, as described in [GitHub's licensing documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
 
@@ -13,8 +13,8 @@ Datasets, downloaded archives, feature caches, experimental results, logs, plots
 Use Python 3.9 and CUDA-enabled PyTorch. From the repository root:
 
 ```bash
-conda create -n fedstencil python=3.9
-conda activate fedstencil
+conda create -n fedreli python=3.9
+conda activate fedreli
 python -m pip install torch==2.0.0 torchvision==0.15.1 --index-url https://download.pytorch.org/whl/cu118
 python -m pip install -r requirements.txt
 python -c "import torch; assert torch.cuda.is_available(); print(torch.cuda.get_device_name(0))"
@@ -95,7 +95,7 @@ python reproduce.py --suite pacs18
 python reproduce.py --suite pacs50
 
 # Select a method or seeds.
-python reproduce.py --suite controlled --methods FedSTENCIL --seeds 0 1 2 3 4
+python reproduce.py --suite controlled --methods FedReLI --seeds 0 1 2 3 4
 
 # Summarize newly generated seed-level records.
 python tools/summarize_runs.py
@@ -132,10 +132,10 @@ Run `tools/run_tnnls_experiments.py` first; subsequent diagnostics read its loca
 | `reproduce.py` | Portable CUDA experiment entry point |
 | `prepare_features.py` | Frozen ResNet-18 (V1) and ResNet-50 (V2) feature extraction |
 | `configs/benchmark_recipes.json` | Fixed training settings and seed lists |
-| `fedstencil/model.py` | Orthogonal analysis–synthesis architecture and Stiefel retraction |
-| `fedstencil/trainer.py` | Federated training, baseline adaptations, peer sampling |
-| `fedstencil/data.py` | Client partitions, domain splits, controlled shifts |
-| `fedstencil/metrics.py` | Recognition, calibration, and worst-client metrics |
+| `fedreli/model.py` | Orthogonal analysis–synthesis architecture and Stiefel retraction |
+| `fedreli/trainer.py` | Federated training, baseline adaptations, peer sampling |
+| `fedreli/data.py` | Client partitions, domain splits, controlled shifts |
+| `fedreli/metrics.py` | Recognition, calibration, and worst-client metrics |
 | `tools/` | Ablations, sweeps, diagnostics, summary, table/figure utilities, and invariant tests |
 | `results/` | Locally generated records, checkpoints, tables, and figures (gitignored) |
 

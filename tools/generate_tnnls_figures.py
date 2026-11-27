@@ -18,14 +18,14 @@ OUT_FIG = ROOT / "results" / "figures"
 
 METHODS = [
     "DiPrompT", "FedAlign", "FedOTP", "gPerXAN", "FedCALM", "FedCS",
-    "FedRDN", "FedSCE", "GGEUR", "FedDSPG", "FedMOP", "FedSTENCIL",
+    "FedRDN", "FedSCE", "GGEUR", "FedDSPG", "FedMOP", "FedReLI",
 ]
 DATASETS = ["cifar10", "cifar100", "officehome"]
 DATASET_LABELS = {"cifar10": "CIFAR-10", "cifar100": "CIFAR-100", "officehome": "OfficeHome"}
 DOMAIN_LABELS = ["Art", "Clipart", "Product", "Real World"]
 BASE_COLORS = ["#FFAA53", "#50CC55", "#3399FF", "#6666FF", "#9933FF", "#00DDDD", "#4D4D4D"]
 COLORS = {m: BASE_COLORS[i % len(BASE_COLORS)] for i, m in enumerate(METHODS[:-1])}
-COLORS["FedSTENCIL"] = "#FF6666"
+COLORS["FedReLI"] = "#FF6666"
 MARKERS = ["o", "s", "^", "D", "v", "P", "X", "<", ">", "h", "*", "o"]
 MARKER = dict(zip(METHODS, MARKERS))
 POS_CMAP = LinearSegmentedColormap.from_list("white_red", ["#FFFFFF", "#FF4F4F"])
@@ -69,7 +69,7 @@ def panel_title(ax, letter, title, pad=2.5):
 def method_handles(lw=1.3, ms=3.0):
     return [
         mpl.lines.Line2D([], [], color=COLORS[m], marker=MARKER[m], markersize=ms,
-                         linewidth=lw + (0.45 if m == "FedSTENCIL" else 0.0), label=m)
+                         linewidth=lw + (0.45 if m == "FedReLI" else 0.0), label=m)
         for m in METHODS
     ]
 
@@ -90,10 +90,10 @@ def plot_curve(ax, records, history_key, scale=100.0, ms=2.2):
         x = np.arange(1, mat.shape[1] + 1)
         mean = mat.mean(0)
         ci = 1.96 * mat.std(0, ddof=1) / np.sqrt(len(mat)) if len(mat) > 1 else np.zeros(mat.shape[1])
-        lw = mpl.rcParams["lines.linewidth"] + (0.45 if method == "FedSTENCIL" else 0.0)
+        lw = mpl.rcParams["lines.linewidth"] + (0.45 if method == "FedReLI" else 0.0)
         ax.plot(x, mean, color=COLORS[method], marker=MARKER[method], markersize=ms,
                 linewidth=lw, markevery=max(1, len(x) // 4), label=method,
-                zorder=4 if method == "FedSTENCIL" else 2)
+                zorder=4 if method == "FedReLI" else 2)
         lower, upper = mean - ci, mean + ci
         if history_key == "conflict_rate":
             lower, upper = np.clip(lower, 0.0, 100.0), np.clip(upper, 0.0, 100.0)
@@ -164,10 +164,10 @@ def plot_controlled_robustness(alpha, shift, participation):
                 mean, ci = mean_ci(groups[(method, float(x))])
                 means.append(mean)
                 cis.append(ci)
-            lw = 1.45 if method == "FedSTENCIL" else 0.9
+            lw = 1.45 if method == "FedReLI" else 0.9
             ax.errorbar(xs, means, yerr=cis, color=COLORS[method], marker=MARKER[method],
                         markersize=2.1, linewidth=lw, capsize=1.0, elinewidth=0.65,
-                        zorder=4 if method == "FedSTENCIL" else 2)
+                        zorder=4 if method == "FedReLI" else 2)
         ax.set_xlabel(xlabel, labelpad=1.5)
         if show_y:
             ax.set_ylabel("Shift acc. (%) ↑" if metric == "stress_accuracy" else "Worst acc. (%) ↑", labelpad=1.8)
@@ -198,9 +198,9 @@ def plot_training_dynamics(main_records):
             axes[0, col].set_ylabel("Shift acc. (%) ↑", labelpad=1.8)
         panel_title(axes[0, col], chr(97 + col), DATASET_LABELS[dataset], pad=2.0)
         axes[0, col].tick_params(axis="both", pad=1.2)
-        if "FedSTENCIL" in ep:
-            val_r16 = ep["FedSTENCIL"]
-            ours_runs = [r for r in subset if r["config"]["method"] == "FedSTENCIL"]
+        if "FedReLI" in ep:
+            val_r16 = ep["FedReLI"]
+            ours_runs = [r for r in subset if r["config"]["method"] == "FedReLI"]
             val_sel = float(np.mean([100.0 * r["final"]["stress_accuracy"] for r in ours_runs]))
             lbl = f"r16: {val_r16:.1f}%\nsel: {val_sel:.2f}%" if abs(val_sel - val_r16) > 0.15 else f"{val_sel:.2f}%"
             axes[0, col].text(0.97, 0.08, lbl, transform=axes[0, col].transAxes,
@@ -265,7 +265,7 @@ def plot_pacs_qualitative():
 def plot_stencil_mechanism(main_records, lodo_records, sensitivity):
     set_style(single_col=True)
     fig, axes = plt.subplots(2, 2, figsize=(3.55, 2.75))
-    ours = [r for r in main_records if r["config"]["method"] == "FedSTENCIL"]
+    ours = [r for r in main_records if r["config"]["method"] == "FedReLI"]
 
     # (a) Stencil adaptation
     for d, color, marker in zip(DATASETS, ["#FFAA53", "#3399FF", "#FF6666"], ["s", "^", "o"]):
@@ -294,7 +294,7 @@ def plot_stencil_mechanism(main_records, lodo_records, sensitivity):
 
     # (c) Unseen-domain stencil consistency
     lodo_ours = sorted(
-        [r for r in lodo_records if r["config"]["method"] == "FedSTENCIL"],
+        [r for r in lodo_records if r["config"]["method"] == "FedReLI"],
         key=lambda r: (r["config"]["target_domain"], r["config"]["seed"]),
     )
     masks = np.asarray([sorted(r["final"]["stability"], reverse=True) for r in lodo_ours])
@@ -342,24 +342,24 @@ def main():
         and not (r["config"]["dataset"] == "officehome" and r["config"]["method"] in tuned_strong)
     ]
     main_records += load_jsons("r71_fedalign_main_*.json")
-    main_records += [r for r in load_jsons("r57_controlled_fair_final_*.json") if r["config"]["method"] != "FedSTENCIL"]
-    main_records += [r for r in load_jsons("tnnls_ctrl_cifar10_FedSTENCIL_*.json")]
-    main_records += [r for r in load_jsons("tnnls_ctrl_cifar100_FedSTENCIL_*.json")]
-    main_records += [r for r in load_jsons("tnnls_ctrl_officehome_FedSTENCIL_*.json")]
+    main_records += [r for r in load_jsons("r57_controlled_fair_final_*.json") if r["config"]["method"] != "FedReLI"]
+    main_records += [r for r in load_jsons("tnnls_ctrl_cifar10_FedReLI_*.json")]
+    main_records += [r for r in load_jsons("tnnls_ctrl_cifar100_FedReLI_*.json")]
+    main_records += [r for r in load_jsons("tnnls_ctrl_officehome_FedReLI_*.json")]
 
     lodo_records = [
         r for r in load_jsons("r2_lodo_officehome_lodo_*.json")
         if r["config"]["method"] in METHODS[:-1] and r["config"]["method"] not in tuned_strong
     ]
     lodo_records += load_jsons("r71_fedalign_lodo_*.json")
-    lodo_records += [r for r in load_jsons("r59_lodo_edge_final_officehome_lodo_*.json") if r["config"]["method"] != "FedSTENCIL"]
-    lodo_records += load_jsons("tnnls_ohlodo_officehome_lodo_FedSTENCIL_*.json")
+    lodo_records += [r for r in load_jsons("r59_lodo_edge_final_officehome_lodo_*.json") if r["config"]["method"] != "FedReLI"]
+    lodo_records += load_jsons("tnnls_ohlodo_officehome_lodo_FedReLI_*.json")
 
     alpha = [r for r in load_jsons("r2_alpha_*.json") if r["config"]["method"] in METHODS[:-1]] + load_jsons("r71_fedalign_alpha_*.json") + load_jsons("tnnls_alpha_*.json")
     shift = [r for r in load_jsons("r2_shift_*.json") if r["config"]["method"] in METHODS[:-1]] + load_jsons("r71_fedalign_shift_*.json") + load_jsons("r25_shift_*.json")
     part = [r for r in load_jsons("r2_part_*.json") if r["config"]["method"] in METHODS[:-1] and r["config"]["method"] not in tuned_strong]
     part += load_jsons("r71_fedalign_part_*.json")
-    part += [r for r in load_jsons("r58_participation_final_*.json") if r["config"]["method"] != "FedSTENCIL"]
+    part += [r for r in load_jsons("r58_participation_final_*.json") if r["config"]["method"] != "FedReLI"]
     part += load_jsons("tnnls_part_*.json")
     sensitivity = load_jsons("r26_sensitivity_*.json")
 

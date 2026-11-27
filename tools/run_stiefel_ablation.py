@@ -12,9 +12,9 @@ from scipy import stats
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from fedstencil import ExperimentConfig, run_experiment
-from fedstencil.data import load_federated_data
-from fedstencil.model import StencilAdapter
+from fedreli import ExperimentConfig, run_experiment
+from fedreli.data import load_federated_data
+from fedreli.model import StencilAdapter
 
 DATA = ROOT / "data"
 RESULTS = ROOT / "results"
@@ -37,7 +37,7 @@ def main():
     print("=== 1. h_perp 5-seed paired ID vs Shifted difference & 95% CI ===", flush=True)
     hp_id, hp_st, dd_id, dd_st = [], [], [], []
     for s in range(5):
-        ckpt = MODELS / f"tnnls_ctrl_cifar100_FedSTENCIL_s{s}_a0.1_q1_p0.5.pt"
+        ckpt = MODELS / f"tnnls_ctrl_cifar100_FedReLI_s{s}_a0.1_q1_p0.5.pt"
         blob = torch.load(ckpt, map_location=device)
         cfg_d = blob["config"]
         fed = load_federated_data(DATA, "cifar100", 12, 0.1, 1.0, s, -1)
@@ -75,7 +75,7 @@ def main():
         accs, wcs, ortho_errs, leak_ratios = [], [], [], []
         for s in range(5):
             cfg = ExperimentConfig(
-                dataset="cifar100", method="FedSTENCIL", seed=s,
+                dataset="cifar100", method="FedReLI", seed=s,
                 lr=0.035, hidden=128, slots=64, rank=16,
                 intervention_weight=0.18, peer_std_scale=0.50,
                 critic_consistency_weight=1.50,
@@ -87,7 +87,7 @@ def main():
             accs.append(100.0 * f["stress_accuracy"])
             wcs.append(100.0 * f["worst_client"])
             # Load checkpoint to measure exact ||D D^T - I||_F and leakage ||D h_perp||_F / ||h_perp||_F
-            stem = f"{tag}_cifar100_FedSTENCIL_s{s}_a0.1_q1_p0.5" + ("" if var == "full" else f"_v{var}")
+            stem = f"{tag}_cifar100_FedReLI_s{s}_a0.1_q1_p0.5" + ("" if var == "full" else f"_v{var}")
             blob = torch.load(MODELS / f"{stem}.pt", map_location=device)
             fed = load_federated_data(DATA, "cifar100", 12, 0.1, 1.0, s, -1)
             mdl = StencilAdapter(fed.input_dim, fed.num_classes, 128, 64, 16).to(device)

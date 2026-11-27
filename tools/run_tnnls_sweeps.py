@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from fedstencil import ExperimentConfig, run_experiment
+from fedreli import ExperimentConfig, run_experiment
 
 
 def main():
@@ -18,7 +18,7 @@ def main():
     for p in [0.25, 0.5, 0.75, 1.0]:
         for s in [0, 1, 2]:
             configs.append(ExperimentConfig(
-                dataset="officehome", method="FedSTENCIL", seed=s,
+                dataset="officehome", method="FedReLI", seed=s,
                 alpha=0.1, shift_strength=1.0, participation=p, rounds=12,
                 lr=0.15, hidden=160, slots=80, rank=20,
                 intervention_weight=0.15, aggregation_power=0.0,
@@ -30,7 +30,7 @@ def main():
     for a in [0.03, 0.1, 0.3, 0.6]:
         for s in [0, 1, 2]:
             configs.append(ExperimentConfig(
-                dataset="cifar100", method="FedSTENCIL", seed=s,
+                dataset="cifar100", method="FedReLI", seed=s,
                 alpha=a, shift_strength=1.0, participation=0.5, rounds=12,
                 lr=0.055, hidden=160, slots=80, rank=20,
                 intervention_weight=0.15, aggregation_power=0.0,

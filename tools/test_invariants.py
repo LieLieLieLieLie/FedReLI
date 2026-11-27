@@ -3,9 +3,9 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from fedstencil.data import _shortcut_group, load_federated_data
-from fedstencil.model import StencilAdapter
-from fedstencil.trainer import ExperimentConfig, _make_nuisance_bank, _update_stencil
+from fedreli.data import _shortcut_group, load_federated_data
+from fedreli.model import StencilAdapter
+from fedreli.trainer import ExperimentConfig, _make_nuisance_bank, _update_stencil
 
 
 root=Path(__file__).resolve().parents[1]
@@ -52,4 +52,4 @@ cfg=ExperimentConfig(slots=24,mask_temperature=.35,mask_ema=.65)
 mask, score_ema=_update_stencil(stats,torch.full((24,),.5),cfg)
 assert torch.isfinite(mask).all() and torch.all((mask>0)&(mask<1))
 assert torch.isfinite(score_ema).all() and score_ema.shape==mask.shape
-print("FedSTENCIL invariants: PASS")
+print("FedReLI invariants: PASS")

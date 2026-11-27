@@ -1,4 +1,4 @@
-"""Create frozen visual feature caches used by FedSTENCIL.
+"""Create frozen visual feature caches used by FedReLI.
 
 Supported datasets:
   - cifar10 / cifar100: downloaded via torchvision, extracted with ResNet-18 (IMAGENET1K_V1).

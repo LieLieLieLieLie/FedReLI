@@ -82,23 +82,23 @@ def parse_mean(cell: str) -> float:
     return float(clean.split(r"$\pm$")[0])
 
 
-def restyle_existing_table(tex_path: Path, fedstencil_cells: list[str], higher_better_cols: list[bool]):
-    """Replace the FedSTENCIL row in an existing LaTeX table and recompute bold/underline per column."""
+def restyle_existing_table(tex_path: Path, fedreli_cells: list[str], higher_better_cols: list[bool]):
+    """Replace the FedReLI row in an existing LaTeX table and recompute bold/underline per column."""
     lines = tex_path.read_text(encoding="utf-8").splitlines()
     row_indices = []
     rows = []
     for idx, line in enumerate(lines):
         if "&" in line and r"\\" in line and not line.strip().startswith(("Method", r"\multicolumn")):
             parts = [p.strip() for p in line.split(r"\\")[0].split("&")]
-            if len(parts) == len(fedstencil_cells) + 1 and parts[0] != "" and "Shift Acc" not in parts[1]:
+            if len(parts) == len(fedreli_cells) + 1 and parts[0] != "" and "Shift Acc" not in parts[1]:
                 row_indices.append(idx)
                 rows.append(parts)
-    # Update FedSTENCIL row
+    # Update FedReLI row
     for r in rows:
-        if r[0] == "FedSTENCIL":
-            r[1:] = fedstencil_cells
+        if r[0] == "FedReLI":
+            r[1:] = fedreli_cells
     # Strip old bold/underline and recompute per column
-    for c in range(len(fedstencil_cells)):
+    for c in range(len(fedreli_cells)):
         col_vals = [parse_mean(r[c + 1]) for r in rows]
         styles = format_best_second(col_vals, higher_better=higher_better_cols[c])
         for i, r in enumerate(rows):
@@ -158,7 +158,7 @@ def main():
     print("Updated controlled_comparison.tex:", ctrl_cells)
 
     # 4. Table VIII: additional_metrics.tex
-    am = d["fedstencil_add_metrics"]
+    am = d["fedreli_add_metrics"]
     am_cells = [
         f"{am['macro_f1'][0]:.2f}$\\pm${am['macro_f1'][1]:.2f}",
         f"{100*am['raw_ece'][0]:.2f}$\\pm${100*am['raw_ece'][1]:.2f}",

@@ -68,7 +68,7 @@ def main():
         return
 
     import torch
-    from fedstencil import ExperimentConfig, run_experiment
+    from fedreli import ExperimentConfig, run_experiment
     if not torch.cuda.is_available():
         raise RuntimeError("A CUDA-enabled PyTorch installation and NVIDIA GPU are required.")
     torch.set_num_threads(1)

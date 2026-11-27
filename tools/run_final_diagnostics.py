@@ -17,9 +17,9 @@ from scipy import stats
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from fedstencil import ExperimentConfig, run_experiment
-from fedstencil.data import load_federated_data
-from fedstencil.model import StencilAdapter
+from fedreli import ExperimentConfig, run_experiment
+from fedreli.data import load_federated_data
+from fedreli.model import StencilAdapter
 
 DATA = ROOT / "data"
 RESULTS = ROOT / "results"
@@ -84,7 +84,7 @@ def part2_hperp_probe():
         "hperp_client_acc", "rawdict_client_acc", "gateddict_client_acc",
     ]}
     for s in range(5):
-        ckpt = MODELS / f"tnnls_ctrl_cifar100_FedSTENCIL_s{s}_a0.1_q1_p0.5.pt"
+        ckpt = MODELS / f"tnnls_ctrl_cifar100_FedReLI_s{s}_a0.1_q1_p0.5.pt"
         blob = torch.load(ckpt, map_location=device)
         cfg_d = blob["config"]
         fed = load_federated_data(DATA, "cifar100", 12, 0.1, 1.0, s, -1)
@@ -156,14 +156,14 @@ def part2_hperp_probe():
 
 def part3_deconfounded_coverage():
     print("\n=== 3. De-confounded Peer-Bank Coverage (fixed alpha=0.1, p=0.5, 5 seeds) ===", flush=True)
-    no_int = [100.0 * json.loads((MODELS / f"tnnls_abl_no_intervention_cifar100_FedSTENCIL_s{s}_a0.1_q1_p0.5_vno_intervention.json").read_text())["final"]["stress_accuracy"] for s in range(5)]
-    full_100 = [100.0 * json.loads((MODELS / f"tnnls_ctrl_cifar100_FedSTENCIL_s{s}_a0.1_q1_p0.5.json").read_text())["final"]["stress_accuracy"] for s in range(5)]
+    no_int = [100.0 * json.loads((MODELS / f"tnnls_abl_no_intervention_cifar100_FedReLI_s{s}_a0.1_q1_p0.5_vno_intervention.json").read_text())["final"]["stress_accuracy"] for s in range(5)]
+    full_100 = [100.0 * json.loads((MODELS / f"tnnls_ctrl_cifar100_FedReLI_s{s}_a0.1_q1_p0.5.json").read_text())["final"]["stress_accuracy"] for s in range(5)]
     print(f"  frac=0.00 (No interv.): {np.mean(no_int):.2f}+-{np.std(no_int, ddof=1):.2f}%", flush=True)
     for frac in [0.25, 0.50]:
         vals = []
         for s in range(5):
             cfg = ExperimentConfig(
-                dataset="cifar100", method="FedSTENCIL", seed=s,
+                dataset="cifar100", method="FedReLI", seed=s,
                 alpha=0.1, participation=0.5, lr=0.035, hidden=128, slots=64, rank=16,
                 intervention_weight=0.18, peer_std_scale=0.50,
                 critic_consistency_weight=1.50,

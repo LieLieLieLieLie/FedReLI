@@ -1,6 +1,6 @@
-FedSTENCIL Reviewer Reproduction License 1.0
+FedReLI Reviewer Reproduction License 1.0
 
-Copyright (c) 2026 the FedSTENCIL authors. All rights reserved.
+Copyright (c) 2026 the FedReLI authors. All rights reserved.
 
 1. Purpose and authorized users
 The authors grant editors, reviewers, and artifact evaluators formally assigned
@@ -32,7 +32,7 @@ platform permissions do not expand this license's permission to execute,
 modify, or otherwise reuse the authors' code for unrelated purposes.
 
 5. Third-party materials
-This license applies only to code for which the FedSTENCIL authors hold the
+This license applies only to code for which the FedReLI authors hold the
 relevant rights. Third-party software, datasets, pretrained weights, and any
 separately identified materials remain subject to their own licenses and
 terms. This repository does not distribute datasets or experimental outputs.

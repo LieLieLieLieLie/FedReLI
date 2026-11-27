@@ -20,7 +20,7 @@ from .model import StencilAdapter
 
 METHODS = [
     "DiPrompT", "FedAlign", "FedOTP", "gPerXAN", "FedCALM", "FedCS",
-    "FedRDN", "FedSCE", "GGEUR", "FedDSPG", "FedMOP", "FedOMG", "FedSTENCIL",
+    "FedRDN", "FedSCE", "GGEUR", "FedDSPG", "FedMOP", "FedOMG", "FedReLI",
 ]
 
 METHOD_META = {
@@ -30,16 +30,16 @@ METHOD_META = {
     "FedRDN": (2025, "CVPR"), "FedSCE": (2025, "CVPR"),
     "GGEUR": (2025, "CVPR"), "FedDSPG": (2025, "ICCV"),
     "FedMOP": (2026, "CVPR"), "FedOMG": (2025, "ICLR"),
-    "FedSTENCIL": (2026, "TNNLS"),
+    "FedReLI": (2026, "TNNLS"),
 }
 
-PRIVATE_METHODS = {"DiPrompT", "FedOTP", "gPerXAN", "FedDSPG", "FedSTENCIL"}
+PRIVATE_METHODS = {"DiPrompT", "FedOTP", "gPerXAN", "FedDSPG", "FedReLI"}
 
 
 @dataclass
 class ExperimentConfig:
     dataset: str = "cifar10"
-    method: str = "FedSTENCIL"
+    method: str = "FedReLI"
     seed: int = 0
     alpha: float = 0.1
     shift_strength: float = 1.0
@@ -109,7 +109,7 @@ def _average_states(states: Dict[int, Mapping[str, torch.Tensor]], weights: Dict
     for key in out:
         if key == "stability" or (method in PRIVATE_METHODS and key.startswith(private_prefixes)):
             continue
-        if method in {"gPerXAN", "FedSTENCIL"} and ("projector.1" in key):
+        if method in {"gPerXAN", "FedReLI"} and ("projector.1" in key):
             continue
         values = [states[cid][key].to(out[key].device) for cid in states]
         if not out[key].dtype.is_floating_point:
@@ -400,7 +400,7 @@ def _train_client(local: StencilAdapter, global_model: StencilAdapter, data, cfg
                 parameter.requires_grad_(False)
     local.peer_audit = {"samples": 0, "fallback_samples": 0}
     sampler = None
-    if cfg.method == "FedSTENCIL" and nuisance_bank and cfg.variant not in {"no_intervention", "all_one_stencil"}:
+    if cfg.method == "FedReLI" and nuisance_bank and cfg.variant not in {"no_intervention", "all_one_stencil"}:
         replacement = {
             "replace_zero": "zero", "replace_random": "random_coordinate",
             "replace_global": "global_mean", "replace_wrong_class": "peer_different",
@@ -424,7 +424,7 @@ def _train_client(local: StencilAdapter, global_model: StencilAdapter, data, cfg
                     x = .5 * x + .5 * (normalized * peer_std.to(device) + peer_mu.to(device))
             optimizer.zero_grad(set_to_none=True)
             personalized = cfg.method in {"DiPrompT", "FedOTP", "gPerXAN", "FedDSPG"}
-            critic_shared = cfg.method == "FedSTENCIL" and cfg.variant == "critic_shared_grad"
+            critic_shared = cfg.method == "FedReLI" and cfg.variant == "critic_shared_grad"
             critic_mode = {
                 "critic_h_only": "h_only",
                 "critic_joint": "joint",
@@ -433,7 +433,7 @@ def _train_client(local: StencilAdapter, global_model: StencilAdapter, data, cfg
                 "bypass_only": "bypass_only",
                 "dict_only": "dict_only",
             }.get(cfg.variant, "orthogonal")
-            use_stencil_path = cfg.method == "FedSTENCIL"
+            use_stencil_path = cfg.method == "FedReLI"
             logits, aux = local(x, personalized=personalized, critic_shared_grad=critic_shared,
                                 stencil_path=use_stencil_path, critic_mode=critic_mode,
                                 bypass_mode=bypass_mode)
@@ -492,7 +492,7 @@ def _train_client(local: StencilAdapter, global_model: StencilAdapter, data, cfg
                 loss = loss + cfg.method_scale * .12 * F.cross_entropy(generated_logits, y)
                 loss = loss + cfg.method_scale * .10 * F.kl_div(
                     F.log_softmax(logits, 1), F.softmax(global_logits.detach(), 1), reduction="batchmean")
-            elif cfg.method == "FedSTENCIL":
+            elif cfg.method == "FedReLI":
                 loss = loss + cfg.reconstruction_weight * F.mse_loss(
                     aux["analysis_reconstruction"], aux["base"].detach())
                 if sampler is not None:
@@ -545,7 +545,7 @@ def _train_client(local: StencilAdapter, global_model: StencilAdapter, data, cfg
             loss.backward()
             torch.nn.utils.clip_grad_norm_(local.parameters(), 5.0)
             optimizer.step()
-            if cfg.method == "FedSTENCIL":
+            if cfg.method == "FedReLI":
                 if cfg.variant == "row_norm":
                     with torch.no_grad():
                         w = local.dictionary.weight.data
@@ -604,7 +604,7 @@ def run_experiment(cfg: ExperimentConfig) -> Dict:
     fed = load_federated_data(Path(cfg.data_root), cfg.dataset, cfg.num_clients, cfg.alpha,
                               cfg.shift_strength, cfg.seed, cfg.target_domain)
     global_model = StencilAdapter(fed.input_dim, fed.num_classes, cfg.hidden, cfg.slots, cfg.rank).to(device)
-    if cfg.method == "FedSTENCIL":
+    if cfg.method == "FedReLI":
         global_model.factual_adapter_scale = cfg.factual_adapter_scale
         global_model.synthesis_weight = cfg.synthesis_weight
         global_model.stability_floor = cfg.stability_floor
@@ -647,7 +647,7 @@ def run_experiment(cfg: ExperimentConfig) -> Dict:
                 val_y = fed.clients[cid].train_y[::5]
                 ga_before[cid] = _evaluate(local, val_x, val_y, device)["accuracy"]
             deltas.append(_parameter_vector(local, {n:p.detach() for n,p in global_model.named_parameters()}))
-            if cfg.method == "FedSTENCIL":
+            if cfg.method == "FedReLI":
                 client = fed.clients[cid]
                 local_stats = _collect_slot_stats(local, client.train_x, client.train_y, fed.num_classes, device)
                 if cfg.audit_coordinates or cfg.variant == "common_statistics":
@@ -674,12 +674,12 @@ def run_experiment(cfg: ExperimentConfig) -> Dict:
                         peer_audit[key] += local.peer_audit[key]
             if cfg.method in PRIVATE_METHODS:
                 client_private[cid]={k:v.detach().cpu() for k,v in local_states[cid].items()
-                                     if k.startswith(local.private_prefixes) or (cfg.method in {"gPerXAN","FedSTENCIL"} and "projector.1" in k)}
+                                     if k.startswith(local.private_prefixes) or (cfg.method in {"gPerXAN","FedReLI"} and "projector.1" in k)}
             previous_local[cid]={k:v.detach().cpu() for k,v in local_states[cid].items()}
             model_bytes = 4 * local.communication_parameters(cfg.method)
             bytes_up_model += model_bytes
             down_bytes = model_bytes
-            if cfg.method == "FedSTENCIL":
+            if cfg.method == "FedReLI":
                 # Each selected client receives the soft stencil and the
                 # previous round's peer bank in addition to shared parameters.
                 bank_clients = len(nuisance_bank) if nuisance_bank is not None else 0
@@ -692,14 +692,14 @@ def run_experiment(cfg: ExperimentConfig) -> Dict:
                 # by distribution-statistics augmentation.
                 down_bytes += 4 * (2 * fed.input_dim)
             bytes_down += down_bytes
-            if cfg.method == "FedSTENCIL":
+            if cfg.method == "FedReLI":
                 bytes_up_stats += 4 * (2 * fed.num_classes * cfg.slots + fed.num_classes)
             elif cfg.method == "FedRDN":
                 bytes_up_stats += 4 * (2 * fed.input_dim)
             elif cfg.method in {"FedOTP", "GGEUR", "FedAlign"}:
                 bytes_up_stats += 4 * (fed.num_classes * cfg.hidden + fed.num_classes)
         aggregation_weights = weights
-        if cfg.method == "FedSTENCIL" and slot_stats:
+        if cfg.method == "FedReLI" and slot_stats:
             if cfg.variant == "uniform_fedavg":
                 aggregation_weights = {cid: 1.0 for cid in selected}
             elif cfg.variant == "sample_fedavg":
@@ -747,7 +747,7 @@ def run_experiment(cfg: ExperimentConfig) -> Dict:
             offset=0
             for n,shape,size in names: new_state[n]=base_state[n]+flat[offset:offset+size].view(shape); offset+=size
         global_model.load_state_dict(new_state)
-        if cfg.method == "FedSTENCIL":
+        if cfg.method == "FedReLI":
             if cfg.variant == "row_norm":
                 with torch.no_grad():
                     w = global_model.dictionary.weight.data
@@ -764,7 +764,7 @@ def run_experiment(cfg: ExperimentConfig) -> Dict:
             step_size = 0.20 * max(0.0, 1.0 - rnd / remaining)
             ga_weights = _refine_feddgga_weights(
                 ga_weights, ga_before, ga_after, selected, step_size)
-        if cfg.method == "FedSTENCIL" and slot_stats:
+        if cfg.method == "FedReLI" and slot_stats:
             warmup_rounds = cfg.rounds if cfg.variant in {"continuous_ema", "raw_gate_continuous"} else max(1, int(cfg.stencil_warmup_rounds))
             prev_mask = global_model.stability.detach().clone()
             if rnd < warmup_rounds:
@@ -804,13 +804,13 @@ def run_experiment(cfg: ExperimentConfig) -> Dict:
                 proto_sum += s*c[:,None]; proto_count += c
             global_prototypes=(proto_sum/proto_count[:,None].clamp_min(1)).detach()
         id_metrics=_evaluate(global_model,*fed.pooled_test,device,personalized=False,
-                             stencil_path=cfg.method == "FedSTENCIL")
+                             stencil_path=cfg.method == "FedReLI")
         stress_metrics=_evaluate(global_model,*fed.pooled_stress,device,personalized=False,
-                                 stencil_path=cfg.method == "FedSTENCIL")
+                                 stencil_path=cfg.method == "FedReLI")
         history.append({"round":rnd+1,"loss":float(np.mean(losses)),"accuracy":id_metrics["accuracy"],
                         "stress_accuracy":stress_metrics["accuracy"],"conflict_rate":conflict_rate(deltas),
                         "stable_fraction":float(global_model.stability.mean().item()),
-                        "mask_drift":float((global_model.stability - prev_mask).norm().item()) if cfg.method == "FedSTENCIL" and slot_stats else 0.0})
+                        "mask_drift":float((global_model.stability - prev_mask).norm().item()) if cfg.method == "FedReLI" and slot_stats else 0.0})
         # Select a communication checkpoint using source-domain validation
         # only.  The unseen/stress evaluation is never consulted.
         if id_metrics["accuracy"] > best_source_accuracy:
@@ -829,26 +829,26 @@ def run_experiment(cfg: ExperimentConfig) -> Dict:
         best_round = cfg.rounds
         best_source_accuracy = float(history[-1]["accuracy"])
     id_metrics=_evaluate(global_model,*fed.pooled_test,device,personalized=False,
-                         stencil_path=cfg.method == "FedSTENCIL")
+                         stencil_path=cfg.method == "FedReLI")
     stress_metrics=_evaluate(global_model,*fed.pooled_stress,device,personalized=False,
-                             stencil_path=cfg.method == "FedSTENCIL")
-    counterfactual_metrics = ({"accuracy": float("nan")} if cfg.method != "FedSTENCIL" else
+                             stencil_path=cfg.method == "FedReLI")
+    counterfactual_metrics = ({"accuracy": float("nan")} if cfg.method != "FedReLI" else
                               _evaluate_counterfactual(global_model,*fed.pooled_stress,
                                                        nuisance_bank,device,cfg.peer_std_scale))
     client_acc=[]; source_client_acc=[]; personal_acc=[]
     for cid,data in fed.clients.items():
         client_acc.append(_evaluate(global_model,data.stress_x,data.stress_y,device,False,
-                                    cfg.method == "FedSTENCIL")["accuracy"])
+                                    cfg.method == "FedReLI")["accuracy"])
         source_client_acc.append(_evaluate(global_model,data.test_x,data.test_y,device,False,
-                                           cfg.method == "FedSTENCIL")["accuracy"])
+                                           cfg.method == "FedReLI")["accuracy"])
         if cid in client_private:
             local=copy.deepcopy(global_model); state=local.state_dict()
             for k,v in client_private[cid].items(): state[k]=v.to(device)
             local.load_state_dict(state)
             personal_acc.append(_evaluate(local,data.test_x,data.test_y,device,True,
-                                          cfg.method == "FedSTENCIL")["accuracy"])
+                                          cfg.method == "FedReLI")["accuracy"])
         else: personal_acc.append(_evaluate(global_model,data.test_x,data.test_y,device,False,
-                                            cfg.method == "FedSTENCIL")["accuracy"])
+                                            cfg.method == "FedReLI")["accuracy"])
     summary=client_summary(client_acc)
     elapsed=time.perf_counter()-start_time
     result={"config":asdict(cfg),"device":str(device),"gpu":torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
