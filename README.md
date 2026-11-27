@@ -2,7 +2,7 @@
 
 Code accompanying **Reliability-Aware Latent Interventions for Federated Visual Domain Generalization**, by Zilong Yin, Yuanqiang Zhou, and Hong Chen.
 
-FedSTENCIL combines a Stiefel-orthogonal analysis–synthesis adapter, a cross-client reliability stencil, supported same-class peer interventions, and a detached local residual critic. Experiments operate on frozen ImageNet-pretrained visual representations.
+FedSTENCIL combines a Stiefel-orthogonal analysis–synthesis adapter, a cross-client reliability stencil, supported same-class peer interventions, and an optional gradient-quarantined local residual critic. Experiments operate on frozen ImageNet-pretrained visual representations.
 
 **Use restriction:** this release is provided for editors, assigned reviewers, and artifact evaluators to reproduce and assess the accompanying manuscript. See [LICENSE](LICENSE). Other research, redistribution, commercial use, and deployment require prior written permission. This is a source-available evaluation release, not an open-source release. Public visibility does not restrict who can view the code; GitHub's platform-level viewing and forking rights remain applicable, as described in [GitHub's licensing documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
 
@@ -28,7 +28,7 @@ Obtain datasets independently under their original terms. The code license does 
 
 ### CIFAR-10 and CIFAR-100
 
-The preparation script uses torchvision to obtain the [CIFAR datasets](https://www.cs.toronto.edu/~kriz/cifar.html) and public ImageNet-pretrained ResNet-18 weights:
+The preparation script uses torchvision to obtain the [CIFAR datasets](https://www.cs.toronto.edu/~kriz/cifar.html) and public ImageNet-pretrained ResNet-18 weights (`ResNet18_Weights.IMAGENET1K_V1`):
 
 ```bash
 python prepare_features.py --dataset cifar10
@@ -57,14 +57,14 @@ Domain and class indices follow sorted folder names. Preserve domain names and i
 
 ### PACS with ResNet-18 and ResNet-50
 
-The helper reads the [Flower Labs PACS mirror](https://huggingface.co/datasets/flwrlabs/pacs). Obtain permission under the original dataset terms before using the mirror. Extraction checks SHA-256 `4fc041ee92eec6043fe6e2859e8bdd138e5f958bc621afd153879812cbe65ff5` and expects 9,991 images. A checksum failure stops extraction.
+`prepare_features.py` reads the [Flower Labs PACS mirror](https://huggingface.co/datasets/flwrlabs/pacs). Obtain permission under the original dataset terms before using the mirror. Extraction verifies SHA-256 `4fc041ee92eec6043fe6e2859e8bdd138e5f958bc621afd153879812cbe65ff5` and expects 9,991 images. A checksum failure stops extraction.
 
 ```bash
-python tools/audits/review_pacs.py --phase prepare --backbone resnet18
-python tools/audits/review_pacs.py --phase prepare --backbone resnet50
+python prepare_features.py --dataset pacs --backbone resnet18
+python prepare_features.py --dataset pacs --backbone resnet50
 ```
 
-Domain order is `art_painting`, `cartoon`, `photo`, `sketch`; class order is dog, elephant, giraffe, guitar, horse, house, person. Both backbones use ImageNet1K V1 weights and the same resize/crop/normalization.
+Domain order is `art_painting`, `cartoon`, `photo`, `sketch`; class order is dog, elephant, giraffe, guitar, horse, house, person. ResNet-18 uses `ResNet18_Weights.IMAGENET1K_V1` (512-d) and ResNet-50 uses `ResNet50_Weights.IMAGENET1K_V2` (2048-d), both with the same resize (256), center crop (224), and ImageNet normalization.
 
 Expected local feature caches:
 
@@ -103,9 +103,9 @@ python tools/summarize_runs.py
 
 The controlled suite runs 3 datasets × 13 methods × 5 seeds; each natural-domain suite runs 4 held-out domains × 13 methods × 3 seeds. Training uses 12 clients, 16 communication rounds, participation 0.5, one local epoch, and batch size 128 unless a recipe specifies otherwise. Source-selected and fixed-round endpoints are explicit per recipe.
 
-The 12 baselines are **DiPrompT, FedAlign, FedOTP, gPerXAN, FedCALM, FedCS, FedRDN, FedSCE, GGEUR, FedDSPG, FedMOP, and FedOMG**. These are adaptations within the common frozen-feature adapter harness, separate from the original authors' end-to-end implementations. PACS-50 baseline recipes reuse the PACS-18 source-selected learning rates for the released harness; no new PACS-50 hyperparameter search is performed by the manifest. `--rounds` overrides the budget and adds a smoke-test prefix to output filenames.
+The 12 baselines are **DiPrompT, FedAlign, FedOTP, gPerXAN, FedCALM, FedCS, FedRDN, FedSCE, GGEUR, FedDSPG, FedMOP, and FedOMG**, adapted within the common frozen-feature adapter harness. PACS-50 baseline recipes reuse the PACS-18 source-selected learning rates for the released harness; no new PACS-50 hyperparameter search is performed by the manifest. `--rounds` overrides the budget and adds a smoke-test prefix to output filenames.
 
-A result is reused only when its checkpoint and record are present and the configuration matches. Use `--force` to rerun or `--output-dir` for an independent evaluation. The summary reports sample standard deviations and Student-t 95% intervals across seeds, keeping target-domain groups separate. Intervals remain empty for a single seed. It aggregates newly measured records without replacing them with manuscript values.
+A result is reused only when its checkpoint and record are present and the configuration matches. Use `--force` to rerun or `--output-dir` for an independent evaluation. `tools/summarize_runs.py` reports sample standard deviations and Student-t 95% confidence intervals across seeds, aggregating newly measured records without substituting manuscript values.
 
 On Windows:
 
@@ -120,25 +120,24 @@ python tools/run_tnnls_experiments.py
 python tools/run_gating_schedule_ablation.py
 python tools/run_stiefel_ablation.py
 python tools/run_final_diagnostics.py
+python tools/run_tnnls_sweeps.py
 ```
 
-Run the unified component study first; subsequent diagnostics read its locally generated checkpoints. The gating-schedule study precedes `run_final_diagnostics.py`. Manuscript export scripts can require an existing manuscript table tree and historical record groups. Earlier orchestration is retained in `run_experiments.py` and `analyze_results.py`; use `reproduce.py` and `tools/summarize_runs.py` for the standalone workflow above.
+Run `tools/run_tnnls_experiments.py` first; subsequent diagnostics read its locally generated checkpoints. `tools/run_gating_schedule_ablation.py` precedes `tools/run_final_diagnostics.py`. Table and figure generation utilities are provided in `tools/export_tnnls_tables.py` and `tools/generate_tnnls_figures.py`.
 
-## Code and outputs
+## Repository layout
 
 | Location | Role |
 | --- | --- |
 | `reproduce.py` | Portable CUDA experiment entry point |
-| `prepare_features.py` | Frozen feature extraction |
-| `configs/` | Fixed training settings and seed lists |
-| `fedstencil/model.py` | Neural architecture and Stiefel retraction |
+| `prepare_features.py` | Frozen ResNet-18 (V1) and ResNet-50 (V2) feature extraction |
+| `configs/benchmark_recipes.json` | Fixed training settings and seed lists |
+| `fedstencil/model.py` | Orthogonal analysis–synthesis architecture and Stiefel retraction |
 | `fedstencil/trainer.py` | Federated training, baseline adaptations, peer sampling |
 | `fedstencil/data.py` | Client partitions, domain splits, controlled shifts |
-| `fedstencil/metrics.py` | Recognition, calibration, client metrics |
-| `tools/` | Ablations, diagnostics, preparation and export utilities |
-| `results/models/` | Locally generated JSON records and PT checkpoints |
-| `results/tables/` | Locally generated numerical summaries |
-| `results/figures/` | Locally generated PDF figures |
+| `fedstencil/metrics.py` | Recognition, calibration, and worst-client metrics |
+| `tools/` | Ablations, sweeps, diagnostics, summary, table/figure utilities, and invariant tests |
+| `results/` | Locally generated records, checkpoints, tables, and figures (gitignored) |
 
 After preparing CIFAR-10, set `PYTHONPATH` to the repository root and run `python tools/test_invariants.py` for a local invariant check.
 

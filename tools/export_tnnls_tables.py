@@ -26,7 +26,7 @@ def holm_adjust(pvals):
 
 def fmt_p(p: float) -> str:
     if p < 0.001:
-        return "<.001"
+        return "$<0.001$"
     return f"{p:.3f}"
 
 
